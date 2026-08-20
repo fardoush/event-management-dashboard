@@ -1,6 +1,7 @@
 
 
 import BookingRevenueChart from "@/components/dashboard/BookingRevenueChart";
+import RecentBooking from "@/components/dashboard/RecentBooking";
 import StatsCards from "@/components/dashboard/StatsCards";
 
 export default function DashboardPage() {
@@ -15,6 +16,7 @@ export default function DashboardPage() {
       </p> */}
       <StatsCards/>
       <BookingRevenueChart/>
+      <RecentBooking/>
  
     </div>
   );

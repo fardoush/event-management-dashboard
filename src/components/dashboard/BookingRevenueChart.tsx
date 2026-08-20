@@ -67,9 +67,27 @@ const BookingRevenueChart = () => {
                 .filter((booking) => booking.bookingDate.startsWith("2026-06"))
                 .reduce((total, booking) => total + booking.amount, 0),
         },
+        {
+            month: "Jul",
+            bookings: bookings.filter((booking) =>
+                booking.bookingDate.startsWith("2026-07")
+            ).length,
+            revenue: bookings
+                .filter((booking) => booking.bookingDate.startsWith("2026-07"))
+                .reduce((total, booking) => total + booking.amount, 0),
+        },
+        // {
+        //     month: "Aug",
+        //     bookings: bookings.filter((booking) =>
+        //         booking.bookingDate.startsWith("2026-08")
+        //     ).length,
+        //     revenue: bookings
+        //         .filter((booking) => booking.bookingDate.startsWith("2026-08"))
+        //         .reduce((total, booking) => total + booking.amount, 0),
+        // },
     ];
     return (
-        <div className='rounded-xl bg-white p-5 shadow-sm'>
+        <div className='rounded-lg bg-white p-5 shadow-sm'>
             <div className="mb-5">
                 <h2 className="text-lg font-semibold text-gray-800">
                     Booking & Revenue
