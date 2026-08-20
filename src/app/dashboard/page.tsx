@@ -1,9 +1,11 @@
 
+
+import BookingRevenueChart from "@/components/dashboard/BookingRevenueChart";
 import StatsCards from "@/components/dashboard/StatsCards";
 
 export default function DashboardPage() {
   return (
-    <div>
+    <div className="space-y-10">
       {/* <h1 className="text-3xl font-bold">
         Dashboard
       </h1>
@@ -12,6 +14,7 @@ export default function DashboardPage() {
         Welcome to Event Management Dashboard
       </p> */}
       <StatsCards/>
+      <BookingRevenueChart/>
  
     </div>
   );
