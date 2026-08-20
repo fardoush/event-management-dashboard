@@ -1,13 +1,18 @@
+
+import StatsCards from "@/components/dashboard/StatsCards";
+
 export default function DashboardPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold">
+      {/* <h1 className="text-3xl font-bold">
         Dashboard
       </h1>
 
       <p className="mt-2 text-gray-500">
         Welcome to Event Management Dashboard
-      </p>
+      </p> */}
+      <StatsCards/>
+ 
     </div>
   );
 }

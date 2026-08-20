@@ -11,7 +11,7 @@ import {
     X,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 interface SidebarProps {
     isOpen: boolean;
     onClose: () => void
@@ -19,6 +19,7 @@ interface SidebarProps {
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
     const pathname = usePathname();
+    const router = useRouter();
     const menuItems = [
         {
 
@@ -57,13 +58,19 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             icon: Settings,
         }
     ];
+
+    const handleLogout = () => {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("currentUser");
+        router.push("/login")
+    }
     return (
         <>
             {isOpen && (
                 <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={onClose} />
 
             )}
-            <div className={`fixed left-0 top-0 z-40 flex h-screen w-67 flex-col border-r border-gray-200 bg-white transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+            <div className={`fixed left-0 top-0 z-40 flex h-screen lg:w-60 md:w-[270px] flex-col border-r border-gray-200 bg-white transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
                 }`}>
                 {/* logo  */}
                 <div className="flex h-16 items-center border-b border-gray-200 px-6">
@@ -104,6 +111,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
                 <div className="border-t border-gray-200 p-4">
                     <button
+                    onClick={handleLogout}
                         type="button"
                         className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-cyan-50 hover:text-cyan-600"
                     >

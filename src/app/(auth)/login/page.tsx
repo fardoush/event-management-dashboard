@@ -18,14 +18,18 @@ const Loginpage = () => {
             alert("Please fill in all fields!");
             return;
         }
-        const user = loginUser(email,password);
-        if(!user){
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            alert("Please enter a valid email address!");
+            return;
+        }
+        const user = loginUser(email, password);
+        if (!user) {
             alert("Invalid email or password!");
-    return;
+            return;
         }
         // mock login 
-         localStorage.setItem("isLoggedIn", "true");
-         localStorage.setItem("currentUser",JSON.stringify(user))
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("currentUser", JSON.stringify(user))
         router.push("/dashboard");
     }
     return (
@@ -50,6 +54,9 @@ const Loginpage = () => {
                 <h3 className="text-2xl font-semibold ">Welcome back</h3>
                 <span className="text-sm text-gray-400">
                     Sign in to continue to your dashboard.
+                </span>
+                <span className="text-sm text-gray-400">
+                    Use admin@eventhub.com / 123456
                 </span>
             </div>
 

@@ -14,10 +14,10 @@ const Registerpage = () => {
 
     const newUser = {
         id: crypto.randomUUID(),
-  fullName,
-  email,
-  phone,
-  password,
+        fullName,
+        email,
+        phone,
+        password,
     }
 
     const handleRegister = (e: FormEvent) => {
@@ -26,8 +26,12 @@ const Registerpage = () => {
             alert("Please fill in all required fields!");
             return;
         }
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            alert("Please enter a valid email address!");
+            return;
+        }
         // Mock Registration
-        localStorage.setItem("currentUser",JSON.stringify(newUser))
+        localStorage.setItem("currentUser", JSON.stringify(newUser))
         localStorage.setItem("isLoggedIn", "true");
         router.push("/dashboard");
 
