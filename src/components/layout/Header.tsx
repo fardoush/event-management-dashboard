@@ -1,12 +1,21 @@
 "use client";
+import { User } from '@/types/user';
 import { Bell, Menu, Search, X } from 'lucide-react';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface HeaderProps {
   onMenuClick: () => void;
 }
 
 const Header = ({onMenuClick}: HeaderProps) => {
+  const [currentUser,setCurrentUser] = useState<User | null>(null);
+  useEffect(() => {
+    const storedUser = localStorage.getItem("currentUser");
+
+    if(storedUser){
+      setCurrentUser(JSON.parse(storedUser))
+    }
+  },[])
   return (
     <div className='sticky top-0 z-30 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 md:px-6 text-gray-900'>
       <div className="flex items-center gap-3">
@@ -39,15 +48,15 @@ const Header = ({onMenuClick}: HeaderProps) => {
         {/* users  */}
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-100 text-sm font-semibold text-cyan-600">
-            A
+            {currentUser?.fullName?.charAt(0)}
           </div>
 
           <div className="hidden md:block">
             <p className="text-sm font-medium text-gray-900">
-              Admin
+              {currentUser?.fullName}
             </p>
             <p className="text-xs text-gray-500">
-              Administrator
+              {currentUser?.email}
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { loginUser } from "@/services/AuthService";
 import { Tickets } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,12 +13,19 @@ const Loginpage = () => {
 
     const handleLogin = (e: FormEvent) => {
         e.preventDefault();
+
         if (!email || !password) {
             alert("Please fill in all fields!");
             return;
         }
+        const user = loginUser(email,password);
+        if(!user){
+            alert("Invalid email or password!");
+    return;
+        }
         // mock login 
-        localStorage.setItem("isLoggedIn", "true");
+         localStorage.setItem("isLoggedIn", "true");
+         localStorage.setItem("currentUser",JSON.stringify(user))
         router.push("/dashboard");
     }
     return (

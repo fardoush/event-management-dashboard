@@ -7,7 +7,32 @@ import { useState } from "react";
 
 const Registerpage = () => {
     const router = useRouter();
-    const[fullName, setFullName] = useState<string>("");
+    const [fullName, setFullName] = useState<string>("");
+    const [email, setEmail] = useState<string>("");
+    const [phone, setPhone] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
+
+    const newUser = {
+        id: crypto.randomUUID(),
+  fullName,
+  email,
+  phone,
+  password,
+    }
+
+    const handleRegister = (e: FormEvent) => {
+        e.preventDefault();
+        if (!fullName || !email || !password) {
+            alert("Please fill in all required fields!");
+            return;
+        }
+        // Mock Registration
+        localStorage.setItem("currentUser",JSON.stringify(newUser))
+        localStorage.setItem("isLoggedIn", "true");
+        router.push("/dashboard");
+
+    }
+
     return (
         <div className=" max-w-md space-y-4 rounded-lg">
             {/* logo  */}
@@ -33,7 +58,7 @@ const Registerpage = () => {
                 </span>
             </div>
 
-            <form action="">
+            <form action="" onSubmit={handleRegister}>
                 <div className="space-y-3">
                     <div className="">
                         <label
@@ -45,6 +70,8 @@ const Registerpage = () => {
                         <input
                             type="text"
                             name="fullname"
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
                             placeholder="FullName"
                             className="w-full bg-gray-100 py-2 px-3 rounded-lg focus:outline-none focus:border focus:border-cyan-600/60"
                         />
@@ -59,6 +86,8 @@ const Registerpage = () => {
                         <input
                             type="email"
                             name="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
                             placeholder="Email"
                             className="w-full bg-gray-100 py-2 px-3 rounded-lg focus:outline-none focus:border focus:border-cyan-600/60"
                         />
@@ -71,8 +100,10 @@ const Registerpage = () => {
                             Phone Number
                         </label>
                         <input
-                            type="phn"
+                            type="tel"
                             name="phone"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
                             placeholder="Email"
                             className="w-full bg-gray-100 py-2 px-3 rounded-lg focus:outline-none focus:border focus:border-cyan-600/60"
                         />
@@ -86,6 +117,8 @@ const Registerpage = () => {
                         </label>
                         <input
                             type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
                             placeholder="Password"
                             className="w-full bg-gray-100 py-2 px-3 rounded-lg focus:outline-none focus:border focus:border-cyan-600/60"
                         />
@@ -96,14 +129,6 @@ const Registerpage = () => {
                     >
                         Sign Up
                     </button>
-
-                    {/* <button
-                        type="button"
-                        className="mt-2 flex w-full items-center justify-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-2.5 font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-50 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/10 active:scale-[0.98]"
-                    >
-                        <span className="text-lg font-bold">G</span>
-                        Continue with Google
-                    </button> */}
                     <span className="text-xs text-text-secondary text-center">
                         Already have an account?
 
