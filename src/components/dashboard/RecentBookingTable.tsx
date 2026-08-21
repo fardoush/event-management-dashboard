@@ -2,20 +2,9 @@
 import React from 'react';
 
 const RecentBookingTable = ({bookings}) => {
-//     {
-//     id: "booking-041",
-//     eventId: "event-041",
-//     customerName: "Maliha Tasnim",
-//     customerEmail: "maliha.tasnim@gmail.com",
-//     ticketType: "VIP",
-//     quantity: 1,
-//     amount: 3000,
-//     bookingDate: "2026-08-20",
-//     status: "Confirmed",
-//   },
     return (
-        <div className="overflow-x-auto rounded-b-lg border border-gray-100">
-      <table className=" w-full">
+        <div className=" overflow-x-auto rounded-b-lg border border-gray-100">
+      <table className=" w-full whitespace-nowrap">
         <thead className="bg-gray-100">
           <tr className="text-left">
             <th className="px-6 py-4">Customer</th>
@@ -28,16 +17,13 @@ const RecentBookingTable = ({bookings}) => {
         </thead>
         <tbody>
           {
-            bookings.map(booking => (
+            bookings.slice(0,7).map((booking) => (
                 <tr key={booking.id} className="text-left border-t border-gray-100 hover:bg-gray-50 transition">
             <td className="px-6 py-4" >
-              {/* <div className="flex gap-3"> */}
-               
                 <div className="">
                   <div className="font-bold">{booking.customerName}</div>
                   <div className="text-sm text-text-secondary">{booking.customerEmail}</div>
                 </div>
-              {/* </div> */}
             </td>
             <td className="px-6 py-4">{booking.ticketType}</td>
             <td className="px-6 py-4">{booking.quantity}</td>
@@ -48,7 +34,7 @@ const RecentBookingTable = ({bookings}) => {
               </span>
             </td>
 
-            <td className="px-6 py-4">{booking.bookingDate}</td>
+            <td className="px-6 py-4 flex-1">{booking.bookingDate}</td>
           </tr>
             ))
           }
