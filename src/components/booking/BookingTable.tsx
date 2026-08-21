@@ -9,7 +9,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
         <div className=" overflow-x-auto rounded-b-lg border border-gray-100 bg-white">
             <table className=" w-full whitespace-nowrap">
                 <thead className="bg-gray-100">
-                    <tr className="text-left uppercase ">
+                    <tr className="text-left uppercase text-gray-600">
                         <th className="px-6 py-4">Customer</th>
                         <th className="px-6 py-4">booking</th>
                         <th className="px-6 py-4">Seats</th>
@@ -19,7 +19,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                         <th className="px-6 py-4">Action</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody className='text-gray-500'>
                     {
                         currentBooking.map((booking) => (
                             <tr key={booking.id} className="text-left border-t border-gray-100 hover:bg-gray-50 transition">
@@ -38,9 +38,10 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                                 <td className="px-6 py-4">{booking.amount}</td>
                                 <td className="px-6 py-4">{booking.bookingDate}</td>
                                 <td className="px-6 py-4">
-                                    <span className={`text-xs px-3 py-[4px] rounded-full text-center font-semibold ${booking.status === "Completed"
+                                    <span className={`text-xs px-3 py-[4px] rounded-full text-center font-semibold
+                                     ${booking.status === "Confirmed"
                                             ? "bg-green-50 text-green-600 border"
-                                            : booking.status === "Upcoming"
+                                            : booking.status === "Pending"
                                                 ? "bg-yellow-50 text-yellow-600 border"
                                                 : "bg-red-100 text-red-600 border"
                                         }`}>
@@ -79,8 +80,6 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                                                 Cancel
                                             </button>
                                         )}
-
-
                                     </div>
                                 </td>
                             </tr>
@@ -212,11 +211,8 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                             >
                                 Close
                             </button>
-
                         </div>
-
                     </div>
-
                 </div>
             )}
         </div>

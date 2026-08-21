@@ -76,15 +76,6 @@ const BookingRevenueChart = () => {
                 .filter((booking) => booking.bookingDate.startsWith("2026-07"))
                 .reduce((total, booking) => total + booking.amount, 0),
         },
-        // {
-        //     month: "Aug",
-        //     bookings: bookings.filter((booking) =>
-        //         booking.bookingDate.startsWith("2026-08")
-        //     ).length,
-        //     revenue: bookings
-        //         .filter((booking) => booking.bookingDate.startsWith("2026-08"))
-        //         .reduce((total, booking) => total + booking.amount, 0),
-        // },
     ];
     return (
         <div className='rounded-lg bg-white p-5 shadow-sm'>

@@ -264,13 +264,9 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                         >
                             {editEvent ? "Update Event" : "Create Event"}
                         </button>
-
                     </div>
-
                 </form>
-
             </div>
-
         </div>
     );
 };

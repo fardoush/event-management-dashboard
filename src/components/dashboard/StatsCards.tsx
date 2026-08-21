@@ -41,7 +41,6 @@ const StatsCards = () => {
             id: 4,
             title: "Total Revenue",
             value: `$${totalRevenue.toLocaleString()}`,
-            // value: totalRevenue,
             icon: DollarSign,
         },
     ]

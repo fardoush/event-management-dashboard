@@ -141,7 +141,6 @@ const EventDetailsModal = ({ event, onClose }) => {
 
                 {/* Booking List */}
                 <div className="mt-6">
-
                     <h3 className="text-lg font-bold mb-3">
                         Booking List
                     </h3>

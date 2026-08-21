@@ -3,9 +3,6 @@
 import {
     LayoutDashboard,
     CalendarDays,
-    Users,
-    Tags,
-    Settings,
     LogOut,
     Tickets,
     X,
@@ -38,24 +35,6 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             label: "Bookings",
             href: "/dashboard/booking",
             icon: Tickets,
-        },
-        {
-
-            label: "Users",
-            href: "/dashboard/users",
-            icon: Users,
-        },
-        {
-
-            label: "Categories",
-            href: "/dashboard/categories",
-            icon: Tags,
-        },
-        {
-
-            label: "Settings",
-            href: "/dashboard/settings",
-            icon: Settings,
         }
     ];
 
@@ -119,8 +98,6 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
                         <span>Logout</span>
                     </button>
                 </div>
-
-
             </div>
         </>
     );

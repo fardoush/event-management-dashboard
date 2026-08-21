@@ -18,16 +18,17 @@ const Booking = () => {
     const startIndex = (currentPage - 1) * bookingPerPage;
     const endIndex = startIndex + bookingPerPage;
 
-useEffect(() => {
-    const timer = setTimeout(() => {
-        setDebouncedSearch(search);
-    }, 500);
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search);
+        }, 500);
 
-    return () => clearTimeout(timer);
-}, [search]);
-   useEffect(() => {
-    setCurrentPage(1);
-}, [debouncedSearch, status]);
+        return () => clearTimeout(timer);
+    }, [search]);
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [debouncedSearch, status]);
 
     const filteredBooking = bookingList.filter((booking) => {
         const matchSearch =
@@ -53,8 +54,19 @@ useEffect(() => {
     const handleConfirm = (id) => {
         const booking = bookingList.find((booking) => booking.id === id);
         if (!booking) return;
+        if (booking.status === "Confirmed") {
+            toast.info("This booking is already confirmed.");
+            return;
+        }
         const event = events.find((event) => event.id === booking.eventId)
         if (!event) return;
+        if (
+            event.status === "Cancelled" ||
+            event.status === "Completed"
+        ) {
+            toast.error("This event is no longer available for booking.");
+            return;
+        }
         const confirmedSeats = getConfirmedSeats(
             booking.eventId
         );
@@ -75,11 +87,7 @@ useEffect(() => {
 
         toast.success("Booking confirmed successfully!");
     }
-    // const handleConfirm = (id) => {
-    //     setBookingList((prev) =>
-    //         prev.map((booking) => booking.id === id ? { ...booking, status: "Confirmed" } : booking))
-    //     toast.success("Booking confirmed successfully!")
-    // }
+
     const handleCancel = (id) => {
         setBookingList((prev) =>
             prev.map((booking) =>
@@ -99,7 +107,7 @@ useEffect(() => {
             {/* Table  */}
             <div className="mt-8">
                 <div className="bg-white rounded-t-lg border-gray-100 border grid gap-4 grid-cols-6 justify-between items-center px-6 py-4 ">
-                    <div className="col-span-4">
+                    <div className="md:col-span-4 col-span-4">
                         <input
                             type="text"
                             value={search}
@@ -110,7 +118,7 @@ useEffect(() => {
                     </div>
 
 
-                    <div className="col-span-1">
+                    <div className="md:col-span-2 col-span-2">
                         <select
                             value={status} onChange={(e) => setStatus(e.target.value)}
                             className="w-full bg-gray-100 rounded-md px-3 py-2 focus:outline-none"

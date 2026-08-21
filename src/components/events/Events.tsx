@@ -115,7 +115,7 @@ const Events = () => {
             <div className="flex justify-between flex-wrap md:flex-nowrap gap-2 md:gap-4 mb-6">
                 <div className="">
                     <h3 className="text-2xl font-bold">Events</h3>
-                    <p className="text-xs text-gray-600">5 event(s) matching your filters</p>
+                    <p className="text-xs text-gray-600">{filteredEvents.length} event(s) matching your filters</p>
                 </div>
                 <button onClick={() => setShowModal(true)} className="bg-cyan-600 text-white flex items-center gap-2 md:px-6 px-4  py-2 rounded-lg "><Plus /> <span className='font-semibold'>New Events</span></button>
 
@@ -134,7 +134,7 @@ const Events = () => {
             {/* Table  */}
             <div className="mt-8">
                 <div className="bg-white rounded-t-lg border-gray-100 border grid gap-4 grid-cols-6 justify-between items-center px-6 py-4 ">
-                    <div className="col-span-4">
+                    <div className="md:col-span-4 col-span-6">
                         <input
                             type="text"
                             value={search}
@@ -143,7 +143,7 @@ const Events = () => {
                             placeholder="Search..."
                         />
                     </div>
-                    <div className="col-span-1">
+                    <div className="md:col-span-1 col-span-3">
                         <select
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
@@ -156,7 +156,7 @@ const Events = () => {
                             }
                         </select>
                     </div>
-                    <div className="col-span-1">
+                    <div className="md:col-span-1 col-span-3">
                         <select
                             value={status} onChange={(e) => setStatus(e.target.value)}
                             className="w-full bg-gray-100 rounded-md px-3 py-2 focus:outline-none"

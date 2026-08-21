@@ -3,34 +3,34 @@ import { Eye, Pencil, Trash2 } from 'lucide-react';
 import React from 'react';
 import Image from "next/image";
 
-const EventsTable = ({ filteredEvents, handleDelete ,handleView, handleEdit}) => {
+const EventsTable = ({ filteredEvents, handleDelete, handleView, handleEdit }) => {
 
     return (
         <div className=" overflow-x-auto rounded-b-lg border border-gray-100 bg-white">
             <table className=" w-full whitespace-nowrap">
                 <thead className="bg-gray-100">
-                    <tr className="text-left uppercase ">
+                    <tr className="text-left uppercase text-gray-600 font-semibold">
                         <th className="px-6 py-4">event</th>
                         <th className="px-6 py-4">category</th>
-                        <th className="px-6 py-4">	Date & time</th>
+                        <th className="px-6 py-4">Date & time</th>
                         <th className="px-6 py-4">capacity</th>
                         <th className="px-6 py-4">price</th>
                         <th className="px-6 py-4">Status</th>
                         <th className="px-6 py-4">Action</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody className='text-gray-500'>
                     {
                         filteredEvents.map((event) => (
                             <tr key={event.id} className="text-left border-t border-gray-100 hover:bg-gray-50 transition">
                                 <td className="px-6 py-4">
-                                    <div className="flex gap-3">
+                                    <div className="flex gap-3 ">
                                         <div className="h-10 w-10 rounded-full">
                                             <Image
                                                 src={event.image}
                                                 alt={event.title}
                                                 width={48}
-height={48}
+                                                height={48}
                                                 className=" w-10 h-10 object-cover rounded-full"
                                             />
                                         </div>
