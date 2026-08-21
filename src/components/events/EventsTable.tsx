@@ -1,6 +1,7 @@
 "use client";
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import React from 'react';
+import Image from "next/image";
 
 const EventsTable = ({ filteredEvents, handleDelete ,handleView, handleEdit}) => {
 
@@ -25,10 +26,12 @@ const EventsTable = ({ filteredEvents, handleDelete ,handleView, handleEdit}) =>
                                 <td className="px-6 py-4">
                                     <div className="flex gap-3">
                                         <div className="h-10 w-10 rounded-full">
-                                            <img
+                                            <Image
                                                 src={event.image}
-                                                alt=""
-                                                className=" w-full h-full object-cover rounded-full"
+                                                alt={event.title}
+                                                width={48}
+height={48}
+                                                className=" w-10 h-10 object-cover rounded-full"
                                             />
                                         </div>
                                         <div className="">

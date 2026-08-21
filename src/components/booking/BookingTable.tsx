@@ -53,7 +53,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                                         {/* View */}
                                         <button
                                             onClick={() => setSelectedBooking(booking)}
-                                            className="px-3 py-2 text-xs font-semibold text-cyan-600 bg-cyan-50 rounded hover:bg-cyan-100"
+                                            className="px-2 py-1 text-xs font-semibold text-cyan-600 bg-cyan-50 rounded hover:bg-cyan-100"
                                         > View
                                         </button>
 
@@ -62,7 +62,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                                         {booking.status === "Pending" && (
                                             <button
                                                 onClick={() => onConfirm(booking.id)}
-                                                className="px-3 py-2 text-xs font-semibold text-green-600 bg-green-50 rounded hover:bg-green-100"
+                                                className="px-2 py-1 text-xs font-semibold text-green-600 bg-green-50 rounded hover:bg-green-100"
                                             >
                                                 Confirm
                                             </button>
@@ -74,7 +74,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                                         {booking.status === "Pending" && (
                                             <button
                                                 onClick={() => onCancel(booking.id)}
-                                                className="px-3 py-2 text-xs font-semibold text-red-600 bg-red-50 rounded hover:bg-red-100"
+                                                className="px-2 py-1 text-xs font-semibold text-red-600 bg-red-50 rounded hover:bg-red-100"
                                             >
                                                 Cancel
                                             </button>

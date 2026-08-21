@@ -14,7 +14,7 @@ const RecentBooking = () => {
           </div>
           
           <Link
-            href="/booking"
+            href="/dashboard/booking"
             className="text-cyan-600 text-sm hover:underline flex gap-1 items-center"
           >
             View All

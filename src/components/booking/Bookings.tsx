@@ -1,13 +1,15 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import BookingTable from './BookingTable';
 import { bookings } from '@/data/booking';
 import { toast } from 'react-toastify';
+import { events } from '@/data/event';
 
 const Booking = () => {
 
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
     const [bookingList, setBookingList] = useState(bookings);
 
     const bookingStatus = ["All", ...new Set(bookingList.map((booking) => booking.status))];
@@ -16,14 +18,24 @@ const Booking = () => {
     const startIndex = (currentPage - 1) * bookingPerPage;
     const endIndex = startIndex + bookingPerPage;
 
+useEffect(() => {
+    const timer = setTimeout(() => {
+        setDebouncedSearch(search);
+    }, 500);
+
+    return () => clearTimeout(timer);
+}, [search]);
+   useEffect(() => {
+    setCurrentPage(1);
+}, [debouncedSearch, status]);
 
     const filteredBooking = bookingList.filter((booking) => {
         const matchSearch =
-            booking.customerName.toLowerCase().includes(search.toLowerCase()) ||
-            booking.customerEmail.toLowerCase().includes(search.toLowerCase()) ||
-            booking.event.title.toLowerCase().includes(search.toLowerCase()) ||
-            booking.event.location.toLowerCase().includes(search.toLowerCase()) ||
-            booking.event.category.toLowerCase().includes(search.toLowerCase());
+            booking.customerName.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+            booking.customerEmail.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+            booking.event.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+            booking.event.location.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+            booking.event.category.toLowerCase().includes(debouncedSearch.toLowerCase());
 
         const matchStatus = status === "All" || booking.status === status;
 
@@ -33,11 +45,41 @@ const Booking = () => {
     const currentBooking = filteredBooking.slice(startIndex, endIndex);
     const totalPages = Math.ceil(filteredBooking.length / bookingPerPage);
 
-    const handleConfirm = (id) => {
-        setBookingList((prev) =>
-            prev.map((booking) => booking.id === id ? { ...booking, status: "Confirmed" } : booking))
-        toast.success("Booking confirmed successfully!")
+    const getConfirmedSeats = (eventId) => {
+        return bookingList.filter((booking) => booking.eventId === eventId && booking.status === "Confirmed")
+            .reduce((total, booking) => total + booking.quantity, 0);
     }
+
+    const handleConfirm = (id) => {
+        const booking = bookingList.find((booking) => booking.id === id);
+        if (!booking) return;
+        const event = events.find((event) => event.id === booking.eventId)
+        if (!event) return;
+        const confirmedSeats = getConfirmedSeats(
+            booking.eventId
+        );
+        const requestedSeats = booking.quantity;
+        if (confirmedSeats + requestedSeats > event.capacity) {
+            toast.error(
+                `Not enough seats available. Only ${event.capacity - confirmedSeats
+                } seats are available.`);
+            return;
+        }
+        setBookingList((prev) =>
+            prev.map((booking) =>
+                booking.id === id
+                    ? { ...booking, status: "Confirmed" }
+                    : booking
+            )
+        );
+
+        toast.success("Booking confirmed successfully!");
+    }
+    // const handleConfirm = (id) => {
+    //     setBookingList((prev) =>
+    //         prev.map((booking) => booking.id === id ? { ...booking, status: "Confirmed" } : booking))
+    //     toast.success("Booking confirmed successfully!")
+    // }
     const handleCancel = (id) => {
         setBookingList((prev) =>
             prev.map((booking) =>

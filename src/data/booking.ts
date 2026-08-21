@@ -8,7 +8,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 5000,
     bookingDate: "2026-01-01",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Dhaka Rock Fest 2026",
       category: "Concert",
@@ -43,7 +43,7 @@ export const bookings: Booking[] = [
     customerName: "Nusrat Jahan",
     customerEmail: "nusrat.jahan@gmail.com",
     ticketType: "Premium",
-    quantity: 1,
+    quantity: 110,
     amount: 2500,
     bookingDate: "2026-03-02",
     status: "Pending",
@@ -122,7 +122,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 5000,
     bookingDate: "2026-07-04",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "National Photography Exhibition",
       category: "Exhibition",
@@ -331,7 +331,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 2400,
     bookingDate: "2026-08-10",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Dhaka Food & Dessert Carnival",
       category: "Exhibition",
@@ -350,7 +350,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 5000,
     bookingDate: "2026-08-10",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Symphony Orchestra Live",
       category: "Concert",
@@ -426,7 +426,7 @@ export const bookings: Booking[] = [
     quantity: 3,
     amount: 7500,
     bookingDate: "2026-08-12",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Folk & Tribal Fusion Fest",
       category: "Concert",
@@ -464,7 +464,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 6000,
     bookingDate: "2026-08-13",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "K-Pop Cultural Festival",
       category: "Concert",
@@ -502,7 +502,7 @@ export const bookings: Booking[] = [
     quantity: 1,
     amount: 2500,
     bookingDate: "2026-08-14",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Contemporary Art Fair",
       category: "Exhibition",
@@ -521,7 +521,7 @@ export const bookings: Booking[] = [
     quantity: 4,
     amount: 4800,
     bookingDate: "2026-08-15",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Jazz & Blues Evening",
       category: "Concert",
@@ -559,7 +559,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 2400,
     bookingDate: "2026-08-16",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "DevOps & SRE Workshop",
       category: "Workshop",
@@ -578,7 +578,7 @@ export const bookings: Booking[] = [
     quantity: 2,
     amount: 5000,
     bookingDate: "2026-08-16",
-    status: "Confirmed",
+    status: "Pending",
     event: {
       title: "Dhaka International Film Fest",
       category: "Theatre",
@@ -597,7 +597,7 @@ export const bookings: Booking[] = [
     quantity: 5,
     amount: 6000,
     bookingDate: "2026-08-17",
-    status: "Cancelled",
+    status: "Pending",
     event: {
       title: "Robotics Expo 2026",
       category: "Tech",

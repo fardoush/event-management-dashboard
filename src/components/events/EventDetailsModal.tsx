@@ -2,6 +2,7 @@
 import React from 'react';
 import { X } from "lucide-react";
 import { bookings } from '@/data/booking';
+import Image from "next/image";
 
 const EventDetailsModal = ({ event, onClose }) => {
     const eventBookings = bookings.filter(
@@ -74,9 +75,11 @@ const EventDetailsModal = ({ event, onClose }) => {
 
                 </div>
                 {/* Image */}
-                <img
+                <Image
                     src={event.image}
                     alt={event.title}
+                    width={400}
+                    height={250}
                     className="w-full h-48 object-cover rounded-lg mb-4"
                 />
 

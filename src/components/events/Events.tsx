@@ -11,6 +11,7 @@ const Events = () => {
     const [eventList, setEventList] = useState(events);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
     const [status, setStatus] = useState("All");
     const [showModal, setShowModal] = useState(false);
     const [selectedEvent, setSelectedEvent] = useState(null);
@@ -22,9 +23,17 @@ const Events = () => {
     const startIndex = (currentPage - 1) * eventPerPage;
     const endIndex = startIndex + eventPerPage;
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search);
+        }, 500);
+    
+        return () => clearTimeout(timer);
+    }, [search]);
+ 
 
     const filteredEvents = eventList.filter((event) => {
-        const matchSearch = event.title.toLocaleLowerCase().includes(search.toLowerCase()) || event.category.toLocaleLowerCase().includes(search.toLowerCase()) || event.location.toLocaleLowerCase().includes(search.toLowerCase());
+        const matchSearch = event.title.toLocaleLowerCase().includes(debouncedSearch.toLowerCase()) || event.category.toLocaleLowerCase().includes(debouncedSearch.toLowerCase()) || event.location.toLocaleLowerCase().includes(debouncedSearch.toLowerCase());
 
         const matchCategory = category === "All" || event.category === category;
         const matchStatus = status === "All" || event.status === status;
@@ -34,6 +43,9 @@ const Events = () => {
 
     const currentEvents = filteredEvents.slice(startIndex, endIndex);
     const totalPages = Math.ceil(filteredEvents.length / eventPerPage);
+       useEffect(() => {
+    setCurrentPage(1);
+}, [debouncedSearch, status]);
 
       useEffect(() => {
     const savedEvents = localStorage.getItem("events");
