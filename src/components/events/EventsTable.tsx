@@ -2,7 +2,8 @@
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import React from 'react';
 
-const EventsTable = ({ filteredEvents }) => {
+const EventsTable = ({ filteredEvents, handleDelete ,handleView, handleEdit}) => {
+
     return (
         <div className=" overflow-x-auto rounded-b-lg border border-gray-100 bg-white">
             <table className=" w-full whitespace-nowrap">
@@ -53,9 +54,9 @@ const EventsTable = ({ filteredEvents }) => {
                                 </td>
                                 <td className="px-6 py-4 flex-1">
                                     <div className="flex items-center gap-2">
-                                        <span className="hover:bg-gray-200 text-gray-500 p-2 rounded transition ease-in-out duration-500"><Eye size={20} /></span>
-                                        <span className="hover:bg-gray-200 text-gray-500 p-2 rounded transition ease-in-out duration-500"><Pencil size={20} /></span>
-                                        <span className="hover:bg-red-100 text-red-500 p-2 rounded transition ease-in-out duration-500"><Trash2 size={20} /></span>
+                                        <button onClick={() => handleView(event)} className="hover:bg-gray-200 text-gray-500 p-2 rounded transition ease-in-out duration-500"><Eye size={20} /></button>
+                                        <button onClick={() => handleEdit(event)} className="hover:bg-gray-200 text-gray-500 p-2 rounded transition ease-in-out duration-500"><Pencil size={20} /></button>
+                                        <button onClick={() => handleDelete(event.id)} className="hover:bg-red-100 text-red-500 p-2 rounded transition ease-in-out duration-500"><Trash2 size={20} /></button>
 
                                     </div>
                                 </td>

@@ -1,22 +1,29 @@
 "use client";
 import { Plus } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import EventsTable from './EventsTable';
 import { events } from '@/data/event';
+import EventModal from './EventModal';
+import Swal from 'sweetalert2';
+import EventDetailsModal from './EventDetailsModal';
 
 const Events = () => {
+    const [eventList, setEventList] = useState(events);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
     const [status, setStatus] = useState("All");
-    const categories = ["All", ...new Set(events.map((event) => event.category))];
-    const eventStatus = ["All", ...new Set(events.map((event) => event.status))];
+    const [showModal, setShowModal] = useState(false);
+    const [selectedEvent, setSelectedEvent] = useState(null);
+    const [editEvent, setEditEvent] = useState(null);
+    const categories = ["All", ...new Set(eventList.map((event) => event.category))];
+    const eventStatus = ["All", ...new Set(eventList.map((event) => event.status))];
     const [currentPage, setCurrentPage] = useState(1);
     const eventPerPage = 5;
     const startIndex = (currentPage - 1) * eventPerPage;
     const endIndex = startIndex + eventPerPage;
 
 
-    const filteredEvents = events.filter((event) => {
+    const filteredEvents = eventList.filter((event) => {
         const matchSearch = event.title.toLocaleLowerCase().includes(search.toLowerCase()) || event.category.toLocaleLowerCase().includes(search.toLowerCase()) || event.location.toLocaleLowerCase().includes(search.toLowerCase());
 
         const matchCategory = category === "All" || event.category === category;
@@ -27,14 +34,89 @@ const Events = () => {
 
     const currentEvents = filteredEvents.slice(startIndex, endIndex);
     const totalPages = Math.ceil(filteredEvents.length / eventPerPage);
+
+      useEffect(() => {
+    const savedEvents = localStorage.getItem("events");
+
+    if (savedEvents) {
+        setEventList(JSON.parse(savedEvents));
+    }
+}, []);
+    const handleCreate = (newEvent) => {
+        const updatedEvents = [...eventList, newEvent];
+
+    setEventList(updatedEvents);
+
+    localStorage.setItem("events", JSON.stringify(updatedEvents));
+
+    setShowModal(false);
+    }
+
+    const handleView = (event) => {
+        setSelectedEvent(event);
+    }
+    const handleEdit = (event) => {
+        setEditEvent(event);
+    }
+   const handleUpdate = (updatedEvent) => {
+    const updatedEvents = eventList.map((event) =>
+        event.id === updatedEvent.id
+            ? updatedEvent
+            : event
+    );
+
+    setEventList(updatedEvents);
+
+    localStorage.setItem(
+        "events",
+        JSON.stringify(updatedEvents)
+    );
+
+    setEditEvent(null);
+};
+    const handleDelete = (id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#0891b2",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                setEventList(eventList.filter((event) => event.id !== id))
+
+
+                Swal.fire({
+                    title: "Deleted!",
+                    text: "Event has been deleted.",
+                    icon: "success"
+                });
+            }
+        });
+    }
+   
+   
     return (
         <div>
-            <div className="flex justify-between gap-4 mb-6">
+            <div className="flex justify-between flex-wrap md:flex-nowrap gap-2 md:gap-4 mb-6">
                 <div className="">
                     <h3 className="text-2xl font-bold">Events</h3>
                     <p className="text-xs text-gray-600">5 event(s) matching your filters</p>
                 </div>
-                <button className="bg-cyan-600 text-white flex items-center gap-2 px-4 rounded-lg "><Plus /> <span className='font-semibold'>New Events</span></button>
+                <button onClick={() => setShowModal(true)} className="bg-cyan-600 text-white flex items-center gap-2 md:px-6 px-4  py-2 rounded-lg "><Plus /> <span className='font-semibold'>New Events</span></button>
+
+                {
+                    showModal && (<EventModal onClose={() => setShowModal(false)} onCreate={handleCreate} />)
+                }
+                {
+                    editEvent && (<EventModal onClose={() => setEditEvent(null)} editEvent = {editEvent} onUpdate={handleUpdate} />)
+                }
+                {
+                    selectedEvent && (<EventDetailsModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />)
+                }
+
             </div>
 
             {/* Table  */}
@@ -79,7 +161,7 @@ const Events = () => {
 
                 {
                     filteredEvents.length > 0 ? (
-                        <EventsTable filteredEvents={currentEvents} />
+                        <EventsTable filteredEvents={currentEvents} handleDelete={handleDelete} handleView={handleView} handleEdit={handleEdit} />
                     ) : (
                         <div className="border border-gray-100 rounded-lg bg-transparent py-10 text-center">
                             <h2 className="text-xl text-gray-700 font-bold">No Events Found</h2>
