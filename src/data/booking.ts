@@ -9,6 +9,14 @@ export const bookings: Booking[] = [
     amount: 5000,
     bookingDate: "2026-01-01",
     status: "Confirmed",
+    event: {
+      title: "Dhaka Rock Fest 2026",
+      category: "Concert",
+      venue: "Army Stadium, Mirpur",
+      location: "Dhaka",
+      eventDate: "2026-01-15",
+      eventTime: "18:00",
+    },
   },
   {
     id: "booking-002",
@@ -20,6 +28,14 @@ export const bookings: Booking[] = [
     amount: 3600,
     bookingDate: "2026-02-02",
     status: "Confirmed",
+    event: {
+      title: "Bangladesh Tech Summit",
+      category: "Tech",
+      venue: "BICC, Agargaon",
+      location: "Dhaka",
+      eventDate: "2026-02-10",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-003",
@@ -31,6 +47,14 @@ export const bookings: Booking[] = [
     amount: 2500,
     bookingDate: "2026-03-02",
     status: "Pending",
+    event: {
+      title: "AI & Web Dev Bootcamp",
+      category: "Workshop",
+      venue: "Independent University, Bashundhara",
+      location: "Dhaka",
+      eventDate: "2026-03-05",
+      eventTime: "14:00",
+    },
   },
   {
     id: "booking-004",
@@ -42,6 +66,14 @@ export const bookings: Booking[] = [
     amount: 4800,
     bookingDate: "2026-04-03",
     status: "Confirmed",
+    event: {
+      title: "Chittagong Classical Music Night",
+      category: "Concert",
+      venue: "MA Aziz Stadium Convention Hall",
+      location: "Chittagong",
+      eventDate: "2026-04-12",
+      eventTime: "19:00",
+    },
   },
   {
     id: "booking-005",
@@ -53,6 +85,14 @@ export const bookings: Booking[] = [
     amount: 3000,
     bookingDate: "2026-05-03",
     status: "Confirmed",
+    event: {
+      title: "UI/UX Design Masterclass",
+      category: "Workshop",
+      venue: "Zoom Live Stream",
+      location: "Online",
+      eventDate: "2026-05-15",
+      eventTime: "11:00",
+    },
   },
   {
     id: "booking-006",
@@ -64,6 +104,14 @@ export const bookings: Booking[] = [
     amount: 2400,
     bookingDate: "2026-06-04",
     status: "Pending",
+    event: {
+      title: "Sylhet Startup Carnival",
+      category: "Corporate",
+      venue: "Grand Sylhet Hotel & Resort",
+      location: "Sylhet",
+      eventDate: "2026-06-20",
+      eventTime: "09:30",
+    },
   },
   {
     id: "booking-007",
@@ -75,6 +123,14 @@ export const bookings: Booking[] = [
     amount: 5000,
     bookingDate: "2026-07-04",
     status: "Confirmed",
+    event: {
+      title: "National Photography Exhibition",
+      category: "Exhibition",
+      venue: "Drik Gallery, Dhanmondi",
+      location: "Dhaka",
+      eventDate: "2026-07-10",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-008",
@@ -86,6 +142,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-05",
     status: "Confirmed",
+    event: {
+      title: "Independence Cultural Gala",
+      category: "Theatre",
+      venue: "Shilpakala Academy, Segunbagicha",
+      location: "Dhaka",
+      eventDate: "2026-08-22",
+      eventTime: "18:30",
+    },
   },
   {
     id: "booking-009",
@@ -97,6 +161,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-05",
     status: "Pending",
+    event: {
+      title: "Sufi Music Festival",
+      category: "Concert",
+      venue: "Hatirjheel Amphitheatre",
+      location: "Dhaka",
+      eventDate: "2026-08-25",
+      eventTime: "20:00",
+    },
   },
   {
     id: "booking-010",
@@ -108,6 +180,14 @@ export const bookings: Booking[] = [
     amount: 2400,
     bookingDate: "2026-08-06",
     status: "Confirmed",
+    event: {
+      title: "React & Next.js Developers Meetup",
+      category: "Tech",
+      venue: "GP House Auditorium, Bashundhara",
+      location: "Dhaka",
+      eventDate: "2026-08-28",
+      eventTime: "15:00",
+    },
   },
   {
     id: "booking-011",
@@ -119,6 +199,14 @@ export const bookings: Booking[] = [
     amount: 7500,
     bookingDate: "2026-08-06",
     status: "Confirmed",
+    event: {
+      title: "Digital Marketing Summit",
+      category: "Corporate",
+      venue: "Pan Pacific Sonargaon",
+      location: "Dhaka",
+      eventDate: "2026-09-02",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-012",
@@ -130,6 +218,14 @@ export const bookings: Booking[] = [
     amount: 1200,
     bookingDate: "2026-08-07",
     status: "Cancelled",
+    event: {
+      title: "Indie Film Showcase",
+      category: "Theatre",
+      venue: "Star Cineplex, SKS Tower",
+      location: "Dhaka",
+      eventDate: "2026-09-05",
+      eventTime: "17:00",
+    },
   },
   {
     id: "booking-013",
@@ -141,6 +237,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-07",
     status: "Confirmed",
+    event: {
+      title: "Underground Metal Fest",
+      category: "Concert",
+      venue: "TCB Auditorium, Kawran Bazar",
+      location: "Dhaka",
+      eventDate: "2026-09-10",
+      eventTime: "16:00",
+    },
   },
   {
     id: "booking-014",
@@ -152,6 +256,14 @@ export const bookings: Booking[] = [
     amount: 3600,
     bookingDate: "2026-08-08",
     status: "Pending",
+    event: {
+      title: "E-Commerce Expo 2026",
+      category: "Exhibition",
+      venue: "ICCB, Kuril",
+      location: "Dhaka",
+      eventDate: "2026-09-15",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-015",
@@ -163,6 +275,14 @@ export const bookings: Booking[] = [
     amount: 2500,
     bookingDate: "2026-08-08",
     status: "Confirmed",
+    event: {
+      title: "Cyber Security Conference",
+      category: "Tech",
+      venue: "Radisson Blu Water Garden",
+      location: "Dhaka",
+      eventDate: "2026-09-18",
+      eventTime: "09:00",
+    },
   },
   {
     id: "booking-016",
@@ -174,6 +294,14 @@ export const bookings: Booking[] = [
     amount: 4800,
     bookingDate: "2026-08-09",
     status: "Confirmed",
+    event: {
+      title: "Acoustic Unplugged Evening",
+      category: "Concert",
+      venue: "The Peninsula Chittagong",
+      location: "Chittagong",
+      eventDate: "2026-09-22",
+      eventTime: "19:30",
+    },
   },
   {
     id: "booking-017",
@@ -185,6 +313,14 @@ export const bookings: Booking[] = [
     amount: 3000,
     bookingDate: "2026-08-09",
     status: "Pending",
+    event: {
+      title: "Product Design Hackathon",
+      category: "Tech",
+      venue: "United International University",
+      location: "Dhaka",
+      eventDate: "2026-09-25",
+      eventTime: "08:00",
+    },
   },
   {
     id: "booking-018",
@@ -196,6 +332,14 @@ export const bookings: Booking[] = [
     amount: 2400,
     bookingDate: "2026-08-10",
     status: "Confirmed",
+    event: {
+      title: "Dhaka Food & Dessert Carnival",
+      category: "Exhibition",
+      venue: "Chef's Table Courtside",
+      location: "Dhaka",
+      eventDate: "2026-09-30",
+      eventTime: "11:00",
+    },
   },
   {
     id: "booking-019",
@@ -207,6 +351,14 @@ export const bookings: Booking[] = [
     amount: 5000,
     bookingDate: "2026-08-10",
     status: "Confirmed",
+    event: {
+      title: "Symphony Orchestra Live",
+      category: "Concert",
+      venue: "Chhayanaut Auditorium",
+      location: "Dhaka",
+      eventDate: "2026-10-05",
+      eventTime: "19:00",
+    },
   },
   {
     id: "booking-020",
@@ -218,6 +370,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-11",
     status: "Cancelled",
+    event: {
+      title: "Gaming & Esports Championship",
+      category: "Tech",
+      venue: "Jamuna Future Park Convention Center",
+      location: "Dhaka",
+      eventDate: "2026-10-10",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-021",
@@ -229,6 +389,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-11",
     status: "Confirmed",
+    event: {
+      title: "Corporate Leadership Summit",
+      category: "Corporate",
+      venue: "InterContinental Dhaka",
+      location: "Dhaka",
+      eventDate: "2026-10-15",
+      eventTime: "09:00",
+    },
   },
   {
     id: "booking-022",
@@ -240,6 +408,14 @@ export const bookings: Booking[] = [
     amount: 2400,
     bookingDate: "2026-08-12",
     status: "Pending",
+    event: {
+      title: "Mobile App Dev Bootcamp",
+      category: "Workshop",
+      venue: "Google Meet",
+      location: "Online",
+      eventDate: "2026-10-20",
+      eventTime: "14:00",
+    },
   },
   {
     id: "booking-023",
@@ -251,6 +427,14 @@ export const bookings: Booking[] = [
     amount: 7500,
     bookingDate: "2026-08-12",
     status: "Confirmed",
+    event: {
+      title: "Folk & Tribal Fusion Fest",
+      category: "Concert",
+      venue: "District Stadium, Sylhet",
+      location: "Sylhet",
+      eventDate: "2026-10-25",
+      eventTime: "18:00",
+    },
   },
   {
     id: "booking-024",
@@ -262,6 +446,14 @@ export const bookings: Booking[] = [
     amount: 1200,
     bookingDate: "2026-08-13",
     status: "Confirmed",
+    event: {
+      title: "Standup Comedy Night",
+      category: "Theatre",
+      venue: "Naveed's Comedy Club, Gulshan",
+      location: "Dhaka",
+      eventDate: "2026-10-28",
+      eventTime: "20:00",
+    },
   },
   {
     id: "booking-025",
@@ -273,6 +465,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-13",
     status: "Confirmed",
+    event: {
+      title: "K-Pop Cultural Festival",
+      category: "Concert",
+      venue: "Mirpur Indoor Stadium",
+      location: "Dhaka",
+      eventDate: "2026-11-02",
+      eventTime: "17:00",
+    },
   },
   {
     id: "booking-026",
@@ -284,6 +484,14 @@ export const bookings: Booking[] = [
     amount: 3600,
     bookingDate: "2026-08-14",
     status: "Pending",
+    event: {
+      title: "Cloud Computing Conference",
+      category: "Tech",
+      venue: "Le Méridien Dhaka",
+      location: "Dhaka",
+      eventDate: "2026-11-08",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-027",
@@ -295,6 +503,14 @@ export const bookings: Booking[] = [
     amount: 2500,
     bookingDate: "2026-08-14",
     status: "Confirmed",
+    event: {
+      title: "Contemporary Art Fair",
+      category: "Exhibition",
+      venue: "Bengal Shilpalay, Dhanmondi",
+      location: "Dhaka",
+      eventDate: "2026-11-12",
+      eventTime: "11:00",
+    },
   },
   {
     id: "booking-028",
@@ -306,6 +522,14 @@ export const bookings: Booking[] = [
     amount: 4800,
     bookingDate: "2026-08-15",
     status: "Confirmed",
+    event: {
+      title: "Jazz & Blues Evening",
+      category: "Concert",
+      venue: "Club 13, Banani",
+      location: "Dhaka",
+      eventDate: "2026-11-15",
+      eventTime: "19:30",
+    },
   },
   {
     id: "booking-029",
@@ -317,6 +541,14 @@ export const bookings: Booking[] = [
     amount: 3000,
     bookingDate: "2026-08-15",
     status: "Pending",
+    event: {
+      title: "Startup Investment Expo",
+      category: "Corporate",
+      venue: "Westin Dhaka",
+      location: "Dhaka",
+      eventDate: "2026-11-20",
+      eventTime: "09:30",
+    },
   },
   {
     id: "booking-030",
@@ -328,6 +560,14 @@ export const bookings: Booking[] = [
     amount: 2400,
     bookingDate: "2026-08-16",
     status: "Confirmed",
+    event: {
+      title: "DevOps & SRE Workshop",
+      category: "Workshop",
+      venue: "EMK Center, Gulshan",
+      location: "Dhaka",
+      eventDate: "2026-11-25",
+      eventTime: "15:00",
+    },
   },
   {
     id: "booking-031",
@@ -339,6 +579,14 @@ export const bookings: Booking[] = [
     amount: 5000,
     bookingDate: "2026-08-16",
     status: "Confirmed",
+    event: {
+      title: "Dhaka International Film Fest",
+      category: "Theatre",
+      venue: "National Museum Auditorium",
+      location: "Dhaka",
+      eventDate: "2026-12-01",
+      eventTime: "16:00",
+    },
   },
   {
     id: "booking-032",
@@ -350,6 +598,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-17",
     status: "Cancelled",
+    event: {
+      title: "Robotics Expo 2026",
+      category: "Tech",
+      venue: "BUET Central Auditorium",
+      location: "Dhaka",
+      eventDate: "2026-12-05",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-033",
@@ -361,6 +617,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-17",
     status: "Confirmed",
+    event: {
+      title: "Winter Electronic Music Carnival",
+      category: "Concert",
+      venue: "300 Feet Open Stage, Purbachal",
+      location: "Dhaka",
+      eventDate: "2026-12-10",
+      eventTime: "21:00",
+    },
   },
   {
     id: "booking-034",
@@ -372,6 +636,14 @@ export const bookings: Booking[] = [
     amount: 2400,
     bookingDate: "2026-08-18",
     status: "Pending",
+    event: {
+      title: "Full-Stack Web Engineering Summit",
+      category: "Tech",
+      venue: "MIST Auditorium, Mirpur",
+      location: "Dhaka",
+      eventDate: "2026-12-15",
+      eventTime: "09:00",
+    },
   },
   {
     id: "booking-035",
@@ -383,6 +655,14 @@ export const bookings: Booking[] = [
     amount: 7500,
     bookingDate: "2026-08-18",
     status: "Confirmed",
+    event: {
+      title: "Grand New Year Musical Gala",
+      category: "Concert",
+      venue: "ICCB, Bashundhara",
+      location: "Dhaka",
+      eventDate: "2026-12-31",
+      eventTime: "20:00",
+    },
   },
   {
     id: "booking-036",
@@ -394,6 +674,14 @@ export const bookings: Booking[] = [
     amount: 1200,
     bookingDate: "2026-08-19",
     status: "Confirmed",
+    event: {
+      title: "Bangla Poetry & Drama Evening",
+      category: "Theatre",
+      venue: "Mahila Samiti Stage, Baily Road",
+      location: "Dhaka",
+      eventDate: "2027-01-05",
+      eventTime: "18:00",
+    },
   },
   {
     id: "booking-037",
@@ -405,6 +693,14 @@ export const bookings: Booking[] = [
     amount: 6000,
     bookingDate: "2026-08-19",
     status: "Pending",
+    event: {
+      title: "Blockchain & Fintech Conference",
+      category: "Tech",
+      venue: "Amari Dhaka, Gulshan",
+      location: "Dhaka",
+      eventDate: "2027-01-10",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-038",
@@ -416,6 +712,14 @@ export const bookings: Booking[] = [
     amount: 3600,
     bookingDate: "2026-08-20",
     status: "Confirmed",
+    event: {
+      title: "National Book & Author Meet",
+      category: "Exhibition",
+      venue: "Bangla Academy Premises",
+      location: "Dhaka",
+      eventDate: "2027-01-15",
+      eventTime: "15:00",
+    },
   },
   {
     id: "booking-039",
@@ -427,6 +731,14 @@ export const bookings: Booking[] = [
     amount: 2500,
     bookingDate: "2026-08-20",
     status: "Confirmed",
+    event: {
+      title: "Classical Kathak Recital",
+      category: "Theatre",
+      venue: "National Theatre Hall, Segunbagicha",
+      location: "Dhaka",
+      eventDate: "2027-01-20",
+      eventTime: "18:30",
+    },
   },
   {
     id: "booking-040",
@@ -438,6 +750,14 @@ export const bookings: Booking[] = [
     amount: 4800,
     bookingDate: "2026-08-20",
     status: "Pending",
+    event: {
+      title: "Game Dev & 3D Animation Expo",
+      category: "Tech",
+      venue: "BCS Computer City, Agargaon",
+      location: "Dhaka",
+      eventDate: "2027-01-25",
+      eventTime: "10:00",
+    },
   },
   {
     id: "booking-041",
@@ -449,6 +769,13 @@ export const bookings: Booking[] = [
     amount: 3000,
     bookingDate: "2026-08-20",
     status: "Confirmed",
+    event: {
+      title: "Acoustic Pop Night",
+      category: "Concert",
+      venue: "Dhanmondi Club Lounge",
+      location: "Dhaka",
+      eventDate: "2027-01-30",
+      eventTime: "19:00",
+    },
   },
-
 ];

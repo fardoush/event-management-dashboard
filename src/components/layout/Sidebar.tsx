@@ -36,7 +36,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         {
 
             label: "Bookings",
-            href: "/dashboard/bookings",
+            href: "/dashboard/booking",
             icon: Tickets,
         },
         {
