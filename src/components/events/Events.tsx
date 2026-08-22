@@ -2,20 +2,21 @@
 import { Plus } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import EventsTable from './EventsTable';
-import { events, } from '@/data/event';
+import { events } from '@/data/event';
+import { Event } from '@/types/event';
 import EventModal from './EventModal';
 import Swal from 'sweetalert2';
 import EventDetailsModal from './EventDetailsModal';
 
 const Events = () => {
-    const [eventList, setEventList] = useState(events);
+    const [eventList, setEventList] = useState<Event[]>(events);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
     const [debouncedSearch, setDebouncedSearch] = useState("");
     const [status, setStatus] = useState("All");
     const [showModal, setShowModal] = useState(false);
-    const [selectedEvent, setSelectedEvent] = useState(null);
-    const [editEvent, setEditEvent] = useState(null);
+    const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+    const [editEvent, setEditEvent] = useState<Event | null>(null);
     const categories = ["All", ...new Set(eventList.map((event) => event.category))];
     const eventStatus = ["All", ...new Set(eventList.map((event) => event.status))];
     const [currentPage, setCurrentPage] = useState(1);
@@ -54,7 +55,7 @@ const Events = () => {
         setEventList(JSON.parse(savedEvents));
     }
 }, []);
-    const handleCreate = (newEvent) => {
+    const handleCreate = (newEvent: Event) => {
         const updatedEvents = [...eventList, newEvent];
 
     setEventList(updatedEvents);
@@ -64,13 +65,13 @@ const Events = () => {
     setShowModal(false);
     }
 
-    const handleView = (event) => {
+    const handleView = (event: Event) => {
         setSelectedEvent(event);
     }
-    const handleEdit = (event) => {
+    const handleEdit = (event: Event) => {
         setEditEvent(event);
     }
-   const handleUpdate = (updatedEvent) => {
+   const handleUpdate = (updatedEvent: Event) => {
     const updatedEvents = eventList.map((event) =>
         event.id === updatedEvent.id
             ? updatedEvent
@@ -86,7 +87,7 @@ const Events = () => {
 
     setEditEvent(null);
 };
-    const handleDelete = (id) => {
+    const handleDelete = (id: string) => {
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
@@ -97,9 +98,9 @@ const Events = () => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                setEventList(eventList.filter((event) => event.id !== id))
-
-
+                const updatedEvents = (eventList.filter((event) => event.id !== id));
+                setEventList(updatedEvents);
+                localStorage.setItem("events", JSON.stringify(updatedEvents))
                 Swal.fire({
                     title: "Deleted!",
                     text: "Event has been deleted.",

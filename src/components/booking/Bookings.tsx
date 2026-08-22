@@ -47,7 +47,7 @@ const Booking = () => {
     const currentBooking = filteredBooking.slice(startIndex, endIndex);
     const totalPages = Math.ceil(filteredBooking.length / bookingPerPage);
 
-    const getConfirmedSeats = (eventId) => {
+    const getConfirmedSeats = (eventId: string) => {
         return bookingList.filter((booking) => booking.eventId === eventId && booking.status === "Confirmed")
             .reduce((total, booking) => total + booking.quantity, 0);
     }
@@ -90,7 +90,7 @@ const Booking = () => {
         toast.success("Booking confirmed successfully!");
     }
 
-    const handleCancel = (id) => {
+    const handleCancel = (id: string) => {
         setBookingList((prev) =>
             prev.map((booking) =>
                 booking.id === id

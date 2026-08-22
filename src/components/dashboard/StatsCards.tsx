@@ -14,7 +14,7 @@ const StatsCards = () => {
     const totalEvents = events.length;
     const totalBookings = bookings.length;
     const today = new Date();
-
+    today.setHours(0,0,0,0);
     const upcommingEvents = events.filter((event) => new Date(event.date) >= today).length;
     const totalRevenue = bookings.filter((booking) => booking.status === "Confirmed")
         .reduce((total, booking) => total + booking.amount, 0)

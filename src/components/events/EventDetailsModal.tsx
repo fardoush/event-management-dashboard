@@ -2,6 +2,7 @@
 import React from 'react';
 import { X } from "lucide-react";
 import { bookings } from '@/data/booking';
+import { Event } from '@/types/event';
 import Image from "next/image";
 
 interface EventDetailsModalProps {

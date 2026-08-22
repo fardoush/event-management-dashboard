@@ -2,8 +2,17 @@
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import React from 'react';
 import Image from "next/image";
+import { Event } from '@/types/event';
 
-const EventsTable = ({ filteredEvents, handleDelete, handleView, handleEdit }) => {
+interface EventsTableProps{
+    filteredEvents: Event[];
+    handleDelete: (id: string) => void;
+    handleView: (event: Event) => void;
+    handleEdit: (event: Event) => void;
+    
+}
+
+const EventsTable = ({ filteredEvents, handleDelete, handleView, handleEdit }: EventsTableProps) => {
 
     return (
         <div className=" overflow-x-auto rounded-b-lg border border-gray-100 bg-white">

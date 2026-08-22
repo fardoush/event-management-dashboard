@@ -1,7 +1,12 @@
 "use client"
+import { Booking } from '@/types/booking';
 import React from 'react';
 
-const RecentBookingTable = ({bookings}) => {
+interface RecentBookingTableProps {
+    bookings: Booking[];
+}
+
+const RecentBookingTable = ({bookings}: RecentBookingTableProps) => {
     return (
         <div className=" overflow-x-auto rounded-b-lg border border-gray-100">
       <table className=" w-full whitespace-nowrap">

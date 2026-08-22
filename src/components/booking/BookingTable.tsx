@@ -1,10 +1,16 @@
 "use client";
 import React, { useState } from 'react';
-import { Eye, Pencil, Trash2, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { Booking } from '@/types/booking';
 
+interface BookingTableProps{
+    currentBooking: Booking[];
+    onConfirm: (id: string) => void;
+    onCancel: (id: string) => void;
+}
 
-const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
-    const [selectedBooking, setSelectedBooking] = useState(null);
+const BookingTable = ({ currentBooking, onConfirm, onCancel }: BookingTableProps) => {
+    const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
     return (
         <div className=" overflow-x-auto rounded-b-lg border border-gray-100 bg-white">
             <table className=" w-full whitespace-nowrap">
@@ -90,7 +96,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
             {selectedBooking && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
 
-                    <div className="w-full max-w-lg rounded-xl bg-white shadow-xl">
+                    <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-xl">
 
                         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
 
@@ -165,7 +171,7 @@ const BookingTable = ({ currentBooking, onConfirm, onCancel }) => {
                                 </p>
 
                                 <p className="font-semibold">
-                                    ৳{selectedBooking.amount}
+                                    ${selectedBooking.amount}
                                 </p>
                             </div>
 

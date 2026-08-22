@@ -3,7 +3,7 @@
 import { Tickets } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 
 const Registerpage = () => {
     const router = useRouter();
