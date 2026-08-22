@@ -12,11 +12,7 @@ A frontend-only Event Management and Booking Dashboard built as a  technical ass
 
 ## Update Video Link
 
-> https://github.com/fardoush/event-management-dashboard
-
-> > Add your video link here.
->
-> https://drive.google.com/file/d/1F0b_xVuHwvMFig7SJ1K5ZU9fKX_DjopP/view?usp=sharing
+> https://drive.google.com/file/d/1PS-dRiFDQJnBFvTXF1UCH87HSq4hMXb4/view?usp=sharing
 > 
 
 ---
