@@ -15,7 +15,7 @@ export const events: Event[] = [
     title: "Dhaka Tech Summit 2026",
     description:
       "A technology summit bringing developers, startups, and technology leaders together.",
-    image: "/events/tech-summit.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-09-05",
     time: "10:00 AM",
@@ -29,7 +29,7 @@ export const events: Event[] = [
     title: "Digital Marketing Masterclass",
     description:
       "Learn modern digital marketing strategies from experienced industry professionals.",
-    image: "/events/digital-marketing.jpg",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1115&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Business",
     date: "2026-09-08",
     time: "02:00 PM",
@@ -43,7 +43,7 @@ export const events: Event[] = [
     title: "React & Next.js Workshop",
     description:
       "A hands-on workshop covering React, Next.js and modern frontend development.",
-    image: "/events/react-workshop.jpg",
+    image: "https://images.unsplash.com/photo-1607706189992-eae578626c86?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Technology",
     date: "2026-08-25",
     time: "11:00 AM",
@@ -57,7 +57,7 @@ export const events: Event[] = [
     title: "Startup Networking Night",
     description:
       "Connect with entrepreneurs, investors, founders and startup enthusiasts.",
-    image: "/events/startup-networking.jpg",
+    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Networking",
     date: "2026-09-12",
     time: "06:30 PM",
@@ -71,7 +71,7 @@ export const events: Event[] = [
     title: "Photography Exhibition",
     description:
       "Explore a curated collection of photographs from talented local photographers.",
-    image: "/events/photography.jpg",
+    image: "https://images.unsplash.com/photo-1614447412838-3f4ebd5c2dc0?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Art",
     date: "2026-08-28",
     time: "04:00 PM",
@@ -85,7 +85,7 @@ export const events: Event[] = [
     title: "Corporate Leadership Conference",
     description:
       "A professional conference focused on leadership, management and organizational growth.",
-    image: "/events/leadership.jpg",
+    image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Business",
     date: "2026-07-15",
     time: "09:30 AM",
@@ -99,7 +99,7 @@ export const events: Event[] = [
     title: "JavaScript Developers Meetup",
     description:
       "Meet JavaScript developers and discuss modern tools, frameworks and best practices.",
-    image: "/events/javascript.jpg",
+    image: "https://images.unsplash.com/photo-1632835256962-9dfcda020a88?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Technology",
     date: "2026-09-18",
     time: "05:00 PM",
@@ -113,7 +113,7 @@ export const events: Event[] = [
     title: "Music Festival Dhaka",
     description:
       "An exciting live music festival featuring popular local artists and bands.",
-    image: "/events/music-festival.jpg",
+    image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Music",
     date: "2026-09-20",
     time: "07:00 PM",
@@ -127,7 +127,7 @@ export const events: Event[] = [
     title: "UI UX Design Conference",
     description:
       "A design conference for UI UX designers, product designers and creative professionals.",
-    image: "/events/uiux.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Design",
     date: "2026-08-30",
     time: "10:30 AM",
@@ -141,7 +141,7 @@ export const events: Event[] = [
     title: "Food & Culture Festival",
     description:
       "Experience delicious food and cultural traditions from different regions.",
-    image: "/events/food-festival.jpg",
+    image: "https://images.unsplash.com/photo-1635702786344-f09eff66e7c4?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Food",
     date: "2026-07-25",
     time: "12:00 PM",
@@ -156,7 +156,7 @@ export const events: Event[] = [
     title: "Cloud Computing Workshop",
     description:
       "Introduction to cloud infrastructure, deployment and modern cloud technologies.",
-    image: "/events/cloud.jpg",
+    image: "https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Technology",
     date: "2026-09-22",
     time: "10:00 AM",
@@ -170,7 +170,7 @@ export const events: Event[] = [
     title: "Entrepreneurship Summit",
     description:
       "Learn how successful entrepreneurs build and scale sustainable businesses.",
-    image: "/events/entrepreneurship.jpg",
+    image: "https://images.unsplash.com/photo-1563807893646-b6598a2b6fdc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Business",
     date: "2026-09-25",
     time: "09:00 AM",
@@ -184,7 +184,7 @@ export const events: Event[] = [
     title: "Modern CSS Workshop",
     description:
       "Learn modern CSS techniques including Grid, Flexbox and responsive design.",
-    image: "/events/css.jpg",
+    image: "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Technology",
     date: "2026-08-27",
     time: "03:00 PM",
@@ -198,7 +198,7 @@ export const events: Event[] = [
     title: "Art & Painting Showcase",
     description:
       "A creative exhibition showcasing paintings from emerging Bangladeshi artists.",
-    image: "/events/painting.jpg",
+    image: "https://images.unsplash.com/photo-1541753866388-0b3c701627d3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Art",
     date: "2026-09-28",
     time: "05:00 PM",
@@ -212,7 +212,7 @@ export const events: Event[] = [
     title: "React Native Bootcamp",
     description:
       "Build mobile applications using React Native in this practical bootcamp.",
-    image: "/events/react-native.jpg",
+    image: "https://images.unsplash.com/photo-1685558593626-686907d7ee4b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Technology",
     date: "2026-07-30",
     time: "10:00 AM",
@@ -226,7 +226,7 @@ export const events: Event[] = [
     title: "Business Growth Workshop",
     description:
       "Practical strategies for increasing sales, improving operations and growing a business.",
-    image: "/events/business-growth.jpg",
+    image: "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Business",
     date: "2026-09-30",
     time: "02:30 PM",
@@ -240,7 +240,7 @@ export const events: Event[] = [
     title: "Photography Walk",
     description:
       "Join fellow photographers for a creative outdoor photography walk.",
-    image: "/events/photo-walk.jpg",
+    image: "https://images.unsplash.com/photo-1583920358153-c43413b42464?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Photography",
     date: "2026-10-02",
     time: "06:00 AM",
@@ -254,7 +254,7 @@ export const events: Event[] = [
     title: "Bangla Music Evening",
     description:
       "An evening of traditional and contemporary Bangla music performances.",
-    image: "/events/bangla-music.jpg",
+    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Music",
     date: "2026-08-20",
     time: "07:30 PM",
@@ -268,7 +268,7 @@ export const events: Event[] = [
     title: "Product Management Summit",
     description:
       "Product managers discuss product strategy, research and successful product development.",
-    image: "/events/product-management.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Business",
     date: "2026-10-05",
     time: "09:30 AM",
@@ -282,7 +282,7 @@ export const events: Event[] = [
     title: "Frontend Engineering Meetup",
     description:
       "A community meetup for frontend engineers working with modern web technologies.",
-    image: "/events/frontend.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-10-08",
     time: "06:00 PM",
@@ -297,7 +297,7 @@ export const events: Event[] = [
     title: "Startup Pitch Night",
     description:
       "Early-stage startups present their ideas to investors and business leaders.",
-    image: "/events/pitch-night.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Startup",
     date: "2026-10-10",
     time: "06:30 PM",
@@ -311,7 +311,7 @@ export const events: Event[] = [
     title: "Tailwind CSS Workshop",
     description:
       "Learn how to build modern responsive interfaces using Tailwind CSS.",
-    image: "/events/tailwind.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-08-22",
     time: "11:00 AM",
@@ -325,7 +325,7 @@ export const events: Event[] = [
     title: "Digital Art Exhibition",
     description:
       "Discover digital artwork created by emerging artists and designers.",
-    image: "/events/digital-art.jpg",
+    image: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Art",
     date: "2026-10-12",
     time: "04:00 PM",
@@ -339,7 +339,7 @@ export const events: Event[] = [
     title: "Career & Job Fair",
     description:
       "Meet recruiters and explore career opportunities from leading companies.",
-    image: "/events/job-fair.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Career",
     date: "2026-09-10",
     time: "10:00 AM",
@@ -353,7 +353,7 @@ export const events: Event[] = [
     title: "AI & Machine Learning Summit",
     description:
       "Explore the latest trends and applications of artificial intelligence and machine learning.",
-    image: "/events/ai-summit.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-10-15",
     time: "09:00 AM",
@@ -367,7 +367,7 @@ export const events: Event[] = [
     title: "Content Creator Meetup",
     description:
       "A community event for YouTubers, bloggers, influencers and digital creators.",
-    image: "/events/content-creator.jpg",
+    image: "https://images.unsplash.com/photo-1515169067868-5387ec356754?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Networking",
     date: "2026-09-14",
     time: "05:30 PM",
@@ -381,7 +381,7 @@ export const events: Event[] = [
     title: "Wedding Photography Workshop",
     description:
       "Professional wedding photographers share techniques for shooting memorable events.",
-    image: "/events/wedding-photo.jpg",
+    image: "https://images.unsplash.com/photo-1515169067868-5387ec356754?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Photography",
     date: "2026-10-18",
     time: "10:00 AM",
@@ -395,7 +395,7 @@ export const events: Event[] = [
     title: "International Business Forum",
     description:
       "Business leaders discuss international trade, investment and economic opportunities.",
-    image: "/events/business-forum.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Business",
     date: "2026-07-18",
     time: "09:30 AM",
@@ -409,7 +409,7 @@ export const events: Event[] = [
     title: "Indie Music Festival",
     description:
       "A live festival featuring independent musicians and emerging bands.",
-    image: "/events/indie-music.jpg",
+    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Music",
     date: "2026-10-20",
     time: "07:00 PM",
@@ -423,7 +423,7 @@ export const events: Event[] = [
     title: "Graphic Design Masterclass",
     description:
       "Improve your graphic design skills with practical tips and professional workflows.",
-    image: "/events/graphic-design.jpg",
+    image: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Design",
     date: "2026-08-24",
     time: "02:00 PM",
@@ -438,7 +438,7 @@ export const events: Event[] = [
     title: "E-commerce Growth Summit",
     description:
       "Strategies for building, marketing and scaling successful e-commerce businesses.",
-    image: "/events/ecommerce.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Business",
     date: "2026-10-22",
     time: "10:00 AM",
@@ -452,7 +452,7 @@ export const events: Event[] = [
     title: "Node.js Backend Workshop",
     description:
       "Learn REST API development and backend fundamentals with Node.js.",
-    image: "/events/nodejs.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-10-25",
     time: "11:00 AM",
@@ -466,7 +466,7 @@ export const events: Event[] = [
     title: "Cultural Heritage Festival",
     description:
       "Celebrate Bangladeshi culture, traditions, food, music and heritage.",
-    image: "/events/culture.jpg",
+    image: "https://images.unsplash.com/photo-1471478331149-c72f17e33c73?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Culture",
     date: "2026-10-28",
     time: "04:00 PM",
@@ -480,7 +480,7 @@ export const events: Event[] = [
     title: "Women in Technology Forum",
     description:
       "A professional networking and knowledge-sharing event for women in technology.",
-    image: "/events/women-tech.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-09-02",
     time: "10:00 AM",
@@ -494,7 +494,7 @@ export const events: Event[] = [
     title: "Food Photography Workshop",
     description:
       "Learn professional techniques for photographing food for restaurants and brands.",
-    image: "/events/food-photo.jpg",
+    image: "https://images.unsplash.com/photo-1515169067868-5387ec356754?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Photography",
     date: "2026-09-06",
     time: "03:00 PM",
@@ -508,7 +508,7 @@ export const events: Event[] = [
     title: "UX Research Workshop",
     description:
       "Learn user research methods, interviews, usability testing and analysis.",
-    image: "/events/ux-research.jpg",
+    image: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Design",
     date: "2026-09-09",
     time: "11:00 AM",
@@ -522,7 +522,7 @@ export const events: Event[] = [
     title: "DevOps & Cloud Conference",
     description:
       "Explore CI/CD, cloud infrastructure, containers and modern DevOps practices.",
-    image: "/events/devops.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-09-16",
     time: "09:00 AM",
@@ -536,7 +536,7 @@ export const events: Event[] = [
     title: "Business Networking Lunch",
     description:
       "Connect with business professionals and entrepreneurs over a networking lunch.",
-    image: "/events/networking-lunch.jpg",
+    image: "https://images.unsplash.com/photo-1515169067868-5387ec356754?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Networking",
     date: "2026-08-29",
     time: "01:00 PM",
@@ -550,7 +550,7 @@ export const events: Event[] = [
     title: "Classical Music Concert",
     description:
       "An evening concert featuring talented classical musicians and vocalists.",
-    image: "/events/classical.jpg",
+    image: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     category: "Music",
     date: "2026-11-01",
     time: "07:00 PM",
@@ -564,7 +564,7 @@ export const events: Event[] = [
     title: "Web Accessibility Workshop",
     description:
       "Learn how to build inclusive and accessible websites following modern standards.",
-    image: "/events/accessibility.jpg",
+    image: "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Technology",
     date: "2026-09-24",
     time: "02:00 PM",
@@ -579,7 +579,7 @@ export const events: Event[] = [
     title: "Startup Founder Meetup",
     description:
       "A casual networking meetup for startup founders and aspiring entrepreneurs.",
-    image: "/events/founder-meetup.jpg",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop&auto=format&q=80",
     category: "Startup",
     date: "2026-11-05",
     time: "06:00 PM",
