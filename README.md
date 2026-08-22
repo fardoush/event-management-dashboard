@@ -4,11 +4,20 @@ A frontend-only Event Management and Booking Dashboard built as a  technical ass
 
 ## Live Demo
 
-> 
+> https://event-manage-hub.netlify.app/login
 
 ## GitHub Repository
 
-> Add your public GitHub repository URL here.
+> https://github.com/fardoush/event-management-dashboard
+
+## Update Video Link
+
+> https://github.com/fardoush/event-management-dashboard
+
+> > Add your video link here.
+>
+> https://drive.google.com/file/d/1F0b_xVuHwvMFig7SJ1K5ZU9fKX_DjopP/view?usp=sharing
+> 
 
 ---
 
@@ -444,10 +453,7 @@ A short video walkthrough demonstrates:
 * Search and filtering
 * Responsive UI
 
-> Add your video link here.
->
-> https://drive.google.com/file/d/1F0b_xVuHwvMFig7SJ1K5ZU9fKX_DjopP/view?usp=sharing
-> 
+
 
 ---
 
