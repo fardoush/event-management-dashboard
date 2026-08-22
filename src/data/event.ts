@@ -1,4 +1,13 @@
 import { Event } from "@/types/event";
+export const getCurrentEvents = (): Event[] => {
+  if (typeof window === "undefined") return events;
+  try {
+    const saved = window.localStorage.getItem("events");
+    return saved ? (JSON.parse(saved) as Event[]) : events;
+  } catch {
+    return events;
+  }
+};
 
 export const events: Event[] = [
   {

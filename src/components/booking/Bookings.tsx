@@ -1,16 +1,17 @@
 "use client";
 import React, { useEffect, useState } from 'react';
-import BookingTable from './BookingTable';
+import { getCurrentEvents } from '@/data/event';
+import { Booking as BookingType } from '@/types/booking';
 import { bookings } from '@/data/booking';
+import BookingTable from './BookingTable';
 import { toast } from 'react-toastify';
-import { events } from '@/data/event';
 
 const Booking = () => {
 
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All");
     const [debouncedSearch, setDebouncedSearch] = useState("");
-    const [bookingList, setBookingList] = useState(bookings);
+    const [bookingList, setBookingList] = useState<BookingType[]>(bookings);
 
     const bookingStatus = ["All", ...new Set(bookingList.map((booking) => booking.status))];
     const [currentPage, setCurrentPage] = useState(1);
@@ -51,14 +52,15 @@ const Booking = () => {
             .reduce((total, booking) => total + booking.quantity, 0);
     }
 
-    const handleConfirm = (id) => {
+    const handleConfirm = (id: string) => {
         const booking = bookingList.find((booking) => booking.id === id);
         if (!booking) return;
         if (booking.status === "Confirmed") {
             toast.info("This booking is already confirmed.");
             return;
         }
-        const event = events.find((event) => event.id === booking.eventId)
+        const currentEvents = getCurrentEvents();
+        const event = currentEvents.find((event) => event.id === booking.eventId)
         if (!event) return;
         if (
             event.status === "Cancelled" ||
@@ -101,7 +103,7 @@ const Booking = () => {
     return (
         <div>
             <div className="">
-                <h3 className="text-2xl font-bold">bookings</h3>
+                <h3 className="text-2xl font-bold">Bookings</h3>
                 <p className="text-xs text-gray-600">{filteredBooking.length} booking(s) matching your filters</p>
             </div>
             {/* Table  */}

@@ -2,7 +2,7 @@
 import { Plus } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import EventsTable from './EventsTable';
-import { events } from '@/data/event';
+import { events, } from '@/data/event';
 import EventModal from './EventModal';
 import Swal from 'sweetalert2';
 import EventDetailsModal from './EventDetailsModal';

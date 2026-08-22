@@ -4,19 +4,26 @@ import { X } from "lucide-react";
 import { bookings } from '@/data/booking';
 import Image from "next/image";
 
-const EventDetailsModal = ({ event, onClose }) => {
+interface EventDetailsModalProps {
+    event: Event;
+    onClose: () => void;
+}
+const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) => {
+
     const eventBookings = bookings.filter(
         (booking) => booking.eventId === event.id
     );
 
-    const totalBookings = eventBookings.reduce(
+    const confirmedBookings = eventBookings.filter((booking) => booking.status === "Confirmed")
+
+    const totalBookings = confirmedBookings.reduce(
         (total, booking) => total + booking.quantity,
         0
     );
 
     const availableSeats = event.capacity - totalBookings;
 
-    const revenue = eventBookings.reduce(
+    const revenue = confirmedBookings.reduce(
         (total, booking) => total + booking.amount,
         0
 

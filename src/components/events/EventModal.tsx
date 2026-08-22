@@ -1,24 +1,50 @@
 "use client";
+import { Event, EventStatus } from '@/types/event';
 import { X } from 'lucide-react';
 import React, { useState } from 'react';
 
-const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
-    const [formData, setFormData] = useState({
-        title: "",
-        description: "",
-        image: "",
-        category: "",
-        date: "",
-        time: "",
-        location: "",
-        capacity: "",
-        price: "",
-        status: "Upcoming",
+interface EventFormData {
+    title:string;
+    description:string;
+    image:string;
+    category:string;
+    date:string;
+    time: string;
+    location: string;
+    capacity: string;
+    price: string;
+    status: EventStatus;
+}
+interface EventModalProps{
+    onClose: () => void;
+    onCreate?: (event: Event) => void;
+    editEvent?: Event | null;
+    onUpdate?: (event: Event) => void;
+}
 
-    })
+const emptyForm: EventFormData = {
+   title: "",
+    description: "",
+    image: "",
+    category: "",
+    date: "",
+    time: "",
+    location: "",
+    capacity: "",
+    price: "",
+    status: "Upcoming", 
+}
+
+const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }: EventModalProps) => {
+    const [formData, setFormData] = useState<EventFormData>(emptyForm);
+    const [errors, setErrors] = useState<Partial<Record<keyof EventFormData, string >>>({});
+
     React.useEffect(() => {
     if (editEvent) {
-        setFormData(editEvent);
+        setFormData({...editEvent,
+            capacity: String(editEvent.capacity),
+            price: String(editEvent.price),
+        });
     }
 }, [editEvent]);
 
@@ -31,18 +57,73 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
         });
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+const validate = (): boolean => {
+    const newErrors: Partial<Record<keyof EventFormData, string>> = {};
+
+    if (!formData.title.trim()) newErrors.title = "Title is required.";
+    if (!formData.description.trim()) newErrors.description = "Description is required.";
+    if (!formData.category) newErrors.category = "Category is required.";
+    if (!formData.location.trim()) newErrors.location = "Location is required.";
+
+    if (!formData.date) {
+        newErrors.date = "Date is required.";
+    } else if (Number.isNaN(new Date(formData.date).getTime())) {
+        newErrors.date = "Please enter a valid date.";
+    }
+
+    if (!formData.time) newErrors.time = "Time is required.";
+
+    const capacityNum = Number(formData.capacity);
+    if (formData.capacity === "" || Number.isNaN(capacityNum)) {
+        newErrors.capacity = "Capacity is required.";
+    } else if (capacityNum <= 0) {
+        newErrors.capacity = "Capacity must be a positive number.";
+    } else if (!Number.isInteger(capacityNum)) {
+        newErrors.capacity = "Capacity must be a whole number.";
+    }
+
+    const priceNum = Number(formData.price);
+    if (formData.price === "" || Number.isNaN(priceNum)) {
+        newErrors.price = "Price is required.";
+    } else if (priceNum < 0) {
+        newErrors.price = "Price cannot be negative.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+};
+
+const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!validate()) return;
+
+    const eventPayload: Event = {
+        ...formData,
+        id: editEvent ? editEvent.id : `event-${Date.now()}`,
+        capacity: Number(formData.capacity),
+        price: Number(formData.price),
+    };
+
     if (editEvent) {
-        onUpdate(formData);
+        onUpdate?.(eventPayload);
     } else {
-        onCreate({
-            ...formData,
-            id: `event-${Date.now()}`
-        });
+        onCreate?.(eventPayload);
     }
 };
+
+//     const handleSubmit = (e: React.FormEvent) => {
+//     e.preventDefault();
+
+//     if (editEvent) {
+//         onUpdate(formData);
+//     } else {
+//         onCreate({
+//             ...formData,
+//             id: `event-${Date.now()}`
+//         });
+//     }
+// };
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
 
@@ -78,8 +159,9 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                             onChange={handleChange}
                             placeholder="Enter event title"
                             className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                            required
+                            
                         />
+                        {errors.title && <p className='mt-1 text-xs text-red-600'>{errors.title}</p>}
                     </div>
 
                     {/* Description */}
@@ -95,8 +177,9 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                             placeholder="Enter event description"
                             rows={2}
                             className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                            required
+                           
                         />
+                        {errors.description && <p className='mt-1 text-xs text-red-600'>{errors.description}</p>}
                     </div>
 
                     {/* Image */}
@@ -128,7 +211,7 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 value={formData.category}
                                 onChange={handleChange}
                                 className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                                required
+                                
                             >
                                 <option value="">Select Category</option>
                                 <option value="Technology">Technology</option>
@@ -137,6 +220,7 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 <option value="Sports">Sports</option>
                                 <option value="Education">Education</option>
                             </select>
+                            {errors.category && <p className='mt-1 text-xs text-red-600'>{errors.category}</p>}
                         </div>
 
                         <div>
@@ -154,6 +238,7 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 <option value="Completed">Completed</option>
                                 <option value="Cancelled">Cancelled</option>
                             </select>
+                         
                         </div>
 
                     </div>
@@ -172,8 +257,9 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 onChange={handleChange}
                                 name="date"
                                 className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                                required
+                                
                             />
+                            {errors.date && <p className='mt-1 text-xs text-red-600'>{errors.date}</p>}
                         </div>
 
                         <div>
@@ -187,8 +273,9 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 onChange={handleChange}
                                 name="time"
                                 className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                                required
+                                
                             />
+                            {errors.time && <p className='mt-1 text-xs text-red-600'>{errors.time}</p>}
                         </div>
 
                     </div>
@@ -206,8 +293,9 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                             name="location"
                             placeholder="BICC, Dhaka"
                             className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                            required
+                            
                         />
+                        {errors.location && <p className='mt-1 text-xs text-red-600'>{errors.location}</p>}
                     </div>
 
                     {/* Capacity + Price */}
@@ -225,8 +313,8 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 name="capacity"
                                 placeholder="500"
                                 className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                                required
                             />
+                            {errors.capacity && <p className="mt-1 text-xs text-red-600">{errors.capacity}</p>}
                         </div>
 
                         <div>
@@ -241,8 +329,8 @@ const EventModal = ({ onClose, onCreate,  editEvent, onUpdate }) => {
                                 onChange={handleChange}
                                 placeholder="1500"
                                 className="w-full rounded-md border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500"
-                                required
                             />
+                            {errors.price && <p className='mt-1 text-xs text-red-600'>{errors.price}</p>}
                         </div>
 
                     </div>

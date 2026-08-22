@@ -1,3 +1,5 @@
+import { Booking } from "@/types/booking";
+
 export const bookings: Booking[] = [
   {
     id: "booking-001",
