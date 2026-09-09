@@ -10,10 +10,6 @@ A frontend-only Event Management and Booking Dashboard built as a  technical ass
 
 > https://github.com/fardoush/event-management-dashboard
 
-## Update Video Link
-
-> https://drive.google.com/file/d/1PS-dRiFDQJnBFvTXF1UCH87HSq4hMXb4/view?usp=sharing
-> 
 
 ---
 
@@ -145,39 +141,7 @@ No backend or external database is used.
 
 ---
 
-## Project Structure
 
-```text
-src/
-├── app/
-│   ├── login/
-│   ├── dashboard/
-│   │   ├── page.tsx
-│   │   ├── events/
-│   │   └── bookings/
-│   ├── layout.tsx
-│   └── globals.css
-│
-├── components/
-│   ├── dashboard/
-│   ├── events/
-│   ├── bookings/
-│   ├── common/
-│   └── layout/
-│
-├── data/
-│   ├── events.ts
-│   ├── bookings.ts
-│   ├── users.ts
-│   └── categories.ts
-│
-├── types/
-│   └── index.ts
-│
-└── ...
-```
-
-> The exact folder structure may vary depending on the final implementation.
 
 ---
 
